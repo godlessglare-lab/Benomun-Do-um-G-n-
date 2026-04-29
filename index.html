@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi ki Doğdun!</title>
+    <style>
+        body { background: #ffeef2; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; text-align: center; }
+        .heart { position: absolute; color: #ff4d6d; animation: moveUp 4s linear infinite; opacity: 0; z-index: 1; }
+        @keyframes moveUp { 0% { transform: translateY(100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+        #main { position: relative; z-index: 10; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 80%; }
+        #gift-box { font-size: 80px; cursor: pointer; transition: 0.3s; margin: 20px 0; }
+        #gift-box:hover { transform: scale(1.1); }
+        .hidden { display: none; }
+        h1 { color: #d63384; margin: 0; font-size: 24px; }
+        p { color: #555; font-size: 18px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div id="setup">
+            <h1 id="title">Sana Bir Sürprizim Var! ❤️</h1>
+            <div id="gift-box" onclick="reveal()">🎁</div>
+            <p>Kutuya tıkla...</p>
+        </div>
+        <div id="message" class="hidden">
+            <h1>İyi Ki Doğdun Sevgilim! 🎂</h1>
+            <p>Seninle geçen her anım çok özel.<br>Seni dünyadaki her şeyden çok seviyorum!<br><br>❤️✨❤️</p>
+        </div>
+    </div>
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 300);
+        function reveal() {
+            document.getElementById('setup').classList.add('hidden');
+            document.getElementById('message').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
